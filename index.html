@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Irfan | AIML Student • ML Enthusiast • Game & Front‑End Dev</title>
+  <meta name="description" content="Portfolio of Irfan — B.Tech (AIML) 1st year. ML enthusiast, game developer, and passionate front‑end developer. Futuristic sci‑fi themed website built with only HTML + CSS, no external links.">
+  <style>
+    /* =====================
+       THEME VARIABLES
+       ===================== */
+    :root {
+      --bg-0: #07080c;        /* deep space */
+      --bg-1: #0c0f17;        /* panel */
+      --grid: rgba(0, 255, 200, 0.06);
+      --card: rgba(255, 255, 255, 0.04);
+      --glass: rgba(255,255,255,0.06);
+      --text: #e7f6ff;
+      --muted: #a7bed1;
+      --primary: #62f3ff;     /* neon cyan */
+      --accent: #ff6dfb;       /* magenta */
+      --warning: #ffe56d;      /* amber */
+      --ok: #56ffa7;           /* green */
+      --danger: #ff5174;       /* pink-red */
+      --shadow-lg: 0 20px 60px rgba(0,0,0,0.5);
+      --radius: 18px;
+      --radius-lg: 26px;
+      --ring: 0 0 0 1px rgba(98,243,255,0.25), 0 0 40px rgba(98,243,255,0.12) inset;
+    }
+
+    /* =====================
+       RESET / BASE
+       ===================== */
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 75% -10%, #10162b 0%, transparent 60%),
+                  radial-gradient(800px 600px at -10% 10%, #151b2f 0%, transparent 60%),
+                  linear-gradient(180deg, #04050a 0%, var(--bg-0) 60%, #05060a 100%);
+      font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--primary); text-decoration: none; }
+    h1, h2, h3 { line-height: 1.15; margin: 0 0 0.5rem; }
+    h1 { font-size: clamp(2.2rem, 3.5vw + 1.2rem, 4.4rem); letter-spacing: 0.02em; }
+    h2 { font-size: clamp(1.4rem, 1.3vw + 1rem, 2.1rem); letter-spacing: 0.03em; }
+    h3 { font-size: clamp(1.05rem, 0.9vw + 0.8rem, 1.3rem); letter-spacing: 0.04em; color: var(--primary); }
+    p { margin: 0.4rem 0 1rem; color: var(--muted); }
+
+    .container { width: min(1200px, 92%); margin: 0 auto; }
+
+    /* =====================
+       BACKGROUND: STARS + GRID
+       ===================== */
+    .space-bg::before, .space-bg::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+    }
+    /* starfield */
+    .space-bg::before {
+      background:
+        radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.8) 40%, transparent 41%),
+        radial-gradient(1.5px 1.5px at 70% 20%, rgba(255,255,255,0.7) 40%, transparent 41%),
+        radial-gradient(1.5px 1.5px at 40% 70%, rgba(255,255,255,0.6) 40%, transparent 41%),
+        radial-gradient(1.2px 1.2px at 85% 60%, rgba(255,255,255,0.6) 40%, transparent 41%);
+      animation: twinkle 6s linear infinite;
+      opacity: 0.5;
+    }
+    /* neon grid */
+    .space-bg::after {
+      background: linear-gradient(transparent 31px, var(--grid) 32px),
+                  linear-gradient(90deg, transparent 31px, var(--grid) 32px);
+      background-size: 32px 32px;
+      mask: linear-gradient(180deg, rgba(0,0,0,0.0) 0%, rgba(0,0,0,0.55) 20%, rgba(0,0,0,0.9) 100%);
+      transform: perspective(600px) rotateX(60deg) translateY(30vh);
+      transform-origin: top center;
+      filter: drop-shadow(0 0 10px rgba(98,243,255,0.35));
+      z-index: -3;
+    }
+    @keyframes twinkle { 0%,100% {opacity: .4;} 50% {opacity: .7;} }
+
+    /* =====================
+       NAVBAR (anchors only, no external links)
+       ===================== */
+    .nav {
+      position: sticky; top: 0; backdrop-filter: saturate(130%) blur(8px);
+      background: linear-gradient(180deg, rgba(5,10,18,0.8), rgba(5,10,18,0.35));
+      border-bottom: 1px solid rgba(98,243,255,0.18);
+      box-shadow: var(--shadow-lg);
+      z-index: 20;
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 12px 0; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .brand .dot { width: 10px; height: 10px; border-radius: 50%; background: conic-gradient(from 0deg, var(--primary), var(--accent), var(--primary)); box-shadow: 0 0 18px var(--accent), inset 0 0 6px var(--primary); }
+    .brand span { color: var(--text); }
+    .brand small { color: var(--muted); letter-spacing: .2em; font-size: .72rem; margin-left: 6px; }
+
+    .nav a { color: var(--text); opacity: .9; padding: 8px 12px; border-radius: 999px; border: 1px solid transparent; }
+    .nav a:hover { border-color: rgba(98,243,255,0.35); box-shadow: 0 0 0 4px rgba(98,243,255,0.08) inset; }
+    .links { display: flex; gap: 4px; flex-wrap: wrap; }
+
+    /* =====================
+       SECTION WRAPPER + PANEL
+       ===================== */
+    section { padding: clamp(56px, 8vw, 96px) 0; position: relative; }
+    .panel {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid rgba(98,243,255,0.2);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: clamp(18px, 3vw, 28px);
+      position: relative;
+      overflow: hidden;
+    }
+    .panel::before { /* subtle corner HUD chrome */
+      content: ""; position: absolute; inset: -2px; border-radius: inherit; pointer-events: none;
+      background:
+        conic-gradient(from 0deg at 10% 8%, rgba(98,243,255,0.22), transparent 30%),
+        conic-gradient(from 180deg at 90% 92%, rgba(255,109,251,0.22), transparent 30%);
+      mask: linear-gradient(white, white) exclude, radial-gradient(220px 160px at 10% 8%, black 97%, transparent 100%), radial-gradient(220px 160px at 90% 92%, black 97%, transparent 100%);
+      filter: blur(8px);
+      opacity: .65;
+    }
+
+    /* =====================
+       HERO
+       ===================== */
+    .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(18px, 3vw, 36px); align-items: center; }
+    .hero-left { padding: clamp(8px, 1.8vw, 16px); }
+    .hero-kicker { color: var(--ok); letter-spacing: .25em; text-transform: uppercase; font-size: .8rem; opacity: .9; }
+
+    .glitch {
+      position: relative; display: inline-block; text-shadow:
+      0 0 20px rgba(98,243,255,0.45);
+      animation: glow 3.5s ease-in-out infinite;
+    }
+    .glitch::before, .glitch::after {
+      content: attr(data-text);
+      position: absolute; left: 0; top: 0; width: 100%; overflow: hidden; clip-path: inset(0 0 0 0);
+    }
+    .glitch::before { transform: translate(1px, -1px); color: var(--accent); opacity: .65; animation: glitchTop 2.6s infinite linear alternate; }
+    .glitch::after  { transform: translate(-1px, 1px); color: var(--primary); opacity: .65; animation: glitchBot 2.2s infinite linear alternate; }
+    @keyframes glow { 0%,100%{text-shadow:0 0 12px rgba(98,243,255,.3);} 50%{text-shadow:0 0 30px rgba(98,243,255,.6);} }
+    @keyframes glitchTop { 0%{clip-path: inset(0 0 82% 0);} 50%{clip-path: inset(0 0 10% 0);} 100%{clip-path: inset(0 0 55% 0);} }
+    @keyframes glitchBot { 0%{clip-path: inset(88% 0 0 0);} 50%{clip-path: inset(12% 0 0 0);} 100%{clip-path: inset(45% 0 0 0);} }
+
+    .roles { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 22px; }
+    .chip {
+      border: 1px solid rgba(255,255,255,0.14); color: var(--text);
+      padding: 8px 12px; border-radius: 999px; font-size: .9rem; letter-spacing: .04em;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      box-shadow: inset 0 0 0 1px rgba(98,243,255,0.15), 0 8px 26px rgba(0,0,0,0.35);
+    }
+
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .btn {
+      display: inline-block; padding: 12px 18px; border-radius: 14px; font-weight: 700;
+      letter-spacing: .06em; text-transform: uppercase; font-size: .8rem;
+      border: 1px solid rgba(98,243,255,0.4);
+      background: linear-gradient(180deg, rgba(98,243,255,0.18), rgba(98,243,255,0.06));
+      box-shadow: 0 10px 30px rgba(98,243,255,0.16), inset 0 0 30px rgba(98,243,255,0.08);
+    }
+    .btn:hover { box-shadow: 0 12px 38px rgba(98,243,255,0.28), inset 0 0 30px rgba(98,243,255,0.18); }
+    .btn.alt { border-color: rgba(255,109,251,0.4); background: linear-gradient(180deg, rgba(255,109,251,0.18), rgba(255,109,251,0.06)); box-shadow: 0 10px 30px rgba(255,109,251,0.16), inset 0 0 30px rgba(255,109,251,0.08); }
+
+    .hero-right {
+      padding: clamp(10px, 2vw, 16px);
+      display: grid; gap: 12px;
+    }
+    .hud { border-radius: var(--radius); padding: 16px; background: var(--card); border: 1px solid rgba(255,255,255,0.12); box-shadow: var(--ring); }
+    .hud .label { color: var(--muted); text-transform: uppercase; letter-spacing: .22em; font-size: .72rem; }
+    .meter { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; border: 1px solid rgba(255,255,255,0.14); }
+    .meter > i { display: block; height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); box-shadow: 0 0 20px rgba(98,243,255,0.45); }
+
+    /* =====================
+       SECTIONS
+       ===================== */
+    .grid { display: grid; gap: clamp(16px, 2.4vw, 26px); }
+    .cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .cols-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .cols-4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .cols-2 { grid-template-columns: 1fr; } .cols-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 620px)  { .cols-3, .cols-4 { grid-template-columns: 1fr; } }
+
+    .kicker { color: var(--warning); text-transform: uppercase; letter-spacing: .28em; font-size: .76rem; opacity: .9; }
+    .subtle { color: var(--muted); }
+
+    /* Skill chips */
+    .skill { padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.05); box-shadow: inset 0 0 0 1px rgba(98,243,255,0.12); }
+
+    /* Project card */
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 18px;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .card::after { content: ""; position: absolute; inset: 0; background: radial-gradient(600px 120px at var(--mx,60%) -10%, rgba(98,243,255,0.18), transparent 60%); pointer-events:none; transition: opacity .25s ease; opacity: 0; }
+    .card:hover { transform: translateY(-4px); border-color: rgba(98,243,255,0.36); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+    .card:hover::after { opacity: 1; }
+
+    .pill { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border: 1px dashed rgba(255,255,255,0.2); padding: 6px 8px; border-radius: 999px; }
+
+    details { border-top: 1px dashed rgba(255,255,255,0.18); margin-top: 12px; padding-top: 12px; }
+    summary { cursor: pointer; color: var(--primary); }
+
+    /* Contact form (demo; no external action) */
+    .form { display: grid; gap: 12px; }
+    .field { display: grid; gap: 6px; }
+    .input, .textarea {
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.05); color: var(--text);
+      outline: none; box-shadow: inset 0 0 0 1px rgba(98,243,255,0.12);
+    }
+    .textarea { min-height: 120px; resize: vertical; }
+    .note { font-size: .82rem; color: var(--muted); }
+
+    /* Footer */
+    footer { padding: 36px 0; color: var(--muted); font-size: .9rem; border-top: 1px solid rgba(98,243,255,0.18); background: linear-gradient(180deg, rgba(5,10,18,0.35), rgba(5,10,18,0.8)); }
+
+    /* Hover position var for project cards */
+    .card { --mx: 50%; }
+    .card:hover { --mx: 60%; }
+
+    /* Focus styles */
+    a:focus, button:focus, summary:focus, input:focus, textarea:focus { outline: 2px dashed rgba(255,255,255,0.35); outline-offset: 2px; }
+  </style>
+</head>
+<body class="space-bg">
+  <!-- ===================== NAV ===================== -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand" aria-label="Irfan brand">
+        <span class="dot" aria-hidden="true"></span>
+        <span>IRFAN // AIML</span>
+        <small>B.Tech • 1st Year</small>
+      </div>
+      <div class="links" role="navigation" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <header class="container section">
+    <div class="panel hero">
+      <div class="hero-left">
+        <div class="hero-kicker">Machine Learning • Game Dev • Front‑End</div>
+        <h1 class="glitch" data-text="Irfan">Irfan</h1>
+        <p class="subtle">B.Tech (AIML) — 1st Year student. I'm an ML enthusiast who loves building models end‑to‑end and a game developer who enjoys crafting fun, performant worlds. Also a passionate front‑end developer who turns ideas into sleek, responsive UI.</p>
+        <div class="roles">
+          <span class="chip">AIML • B.Tech</span>
+          <span class="chip">Machine Learning</span>
+          <span class="chip">Game Development</span>
+          <span class="chip">Front‑End (HTML/CSS/JS)</span>
+          <span class="chip">UI/UX Thinking</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn" href="#projects">View Projects</a>
+          <a class="btn alt" href="#contact">Get In Touch</a>
+        </div>
+      </div>
+      <aside class="hero-right">
+        <div class="hud">
+          <div class="label">Core Focus</div>
+          <p>Applied ML • Model Training • Prototyping • Game Loops • Web UI</p>
+        </div>
+        <div class="hud">
+          <div class="label">Learning Velocity</div>
+          <div class="meter" aria-label="Learning velocity meter"><i style="width: 86%"></i></div>
+          <p class="note">Always shipping — labs, mini‑apps, and weekly experiments.</p>
+        </div>
+        <div class="hud">
+          <div class="label">Currently Exploring</div>
+          <p>Optimization techniques for ML, shader tricks for 2D/3D, and accessible design patterns.</p>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section id="about">
+    <div class="container grid cols-2">
+      <div class="panel">
+        <div class="kicker">About</div>
+        <h2>Student • Builder • Tinkerer</h2>
+        <p>I’m Irfan — a first‑year B.Tech (AIML) student who enjoys taking ideas from scratch to demo. I love training models, experimenting with datasets, and optimizing pipelines. On the creative side, I build games and design front‑end experiences that feel fast and futuristic.</p>
+        <p class="subtle">Goal for this year: contribute to open projects at my university, land a solid internship, and publish a couple of neat ML+Game hybrids.</p>
+      </div>
+      <div class="panel">
+        <div class="kicker">Quick Stats</div>
+        <div class="grid cols-2">
+          <div>
+            <h3>ML Toolkit</h3>
+            <p class="subtle">Regression • Classification • CNN basics • Data prep</p>
+            <div class="meter" aria-label="ML skill"><i style="width: 78%"></i></div>
+          </div>
+          <div>
+            <h3>Game Dev</h3>
+            <p class="subtle">Gameplay systems • 2D/3D basics • Perf‑first</p>
+            <div class="meter" aria-label="Game Dev skill"><i style="width: 74%"></i></div>
+          </div>
+          <div>
+            <h3>Front‑End</h3>
+            <p class="subtle">Semantic HTML • Modern CSS • Responsive</p>
+            <div class="meter" aria-label="Front‑End skill"><i style="width: 85%"></i></div>
+          </div>
+          <div>
+            <h3>Teamwork</h3>
+            <p class="subtle">Docs • Commits • Demos • Reviews</p>
+            <div class="meter" aria-label="Teamwork"><i style="width: 82%"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SKILLS ===================== -->
+  <section id="skills">
+    <div class="container panel">
+      <div class="kicker">Skills</div>
+      <h2>Stacks & Strengths</h2>
+      <p class="subtle">A compact view of my everyday tools. No external libraries needed here — just skills that ship.</p>
+      <div class="grid cols-3" style="margin-top:16px;">
+        <div class="card">
+          <h3>Machine Learning</h3>
+          <p class="subtle">Modeling, training loops, and data handling.</p>
+          <div class="grid" style="grid-template-columns: repeat(2, minmax(0,1fr)); gap:8px; margin-top:10px;">
+            <div class="skill">Python</div>
+            <div class="skill">NumPy</div>
+            <div class="skill">Pandas</div>
+            <div class="skill">Scikit‑learn</div>
+            <div class="skill">PyTorch (basics)</div>
+            <div class="skill">CNNs (intro)</div>
+          </div>
+          <details><summary>Focus Areas</summary>
+            <p class="subtle">Data pipelines, evaluation, and optimizing training for small projects.</p>
+          </details>
+        </div>
+        <div class="card">
+          <h3>Game Dev</h3>
+          <p class="subtle">Gameplay logic, scenes, and polish.</p>
+          <div class="grid" style="grid-template-columns: repeat(2, minmax(0,1fr)); gap:8px; margin-top:10px;">
+            <div class="skill">Game loops</div>
+            <div class="skill">2D/3D</div>
+            <div class="skill">Physics basics</div>
+            <div class="skill">UI & HUD</div>
+            <div class="skill">Optimization</div>
+            <div class="skill">Shaders (intro)</div>
+          </div>
+          <details><summary>Focus Areas</summary>
+            <p class="subtle">Responsive input, scene management, and performance‑friendly effects.</p>
+          </details>
+        </div>
+        <div class="card">
+          <h3>Front‑End</h3>
+          <p class="subtle">Accessible, responsive, and fast by default.</p>
+          <div class="grid" style="grid-template-columns: repeat(2, minmax(0,1fr)); gap:8px; margin-top:10px;">
+            <div class="skill">HTML5</div>
+            <div class="skill">Modern CSS</div>
+            <div class="skill">Flex/Grid</div>
+            <div class="skill">Animations</div>
+            <div class="skill">Responsive</div>
+            <div class="skill">Semantics</div>
+          </div>
+          <details><summary>Focus Areas</summary>
+            <p class="subtle">Design systems, micro‑interactions, and robust layouts.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROJECTS ===================== -->
+  <section id="projects">
+    <div class="container">
+      <div class="panel">
+        <div class="kicker">Projects</div>
+        <h2>Selected Builds</h2>
+        <p class="subtle">A few highlights. Each card has an inline description — no external links.</p>
+        <div class="grid cols-3" style="margin-top:16px;">
+          <article class="card" aria-label="Project: Vision Classifier">
+            <div class="pill">ML</div>
+            <h3>Vision Classifier</h3>
+            <p class="subtle">A compact CNN for classifying small image sets with data augmentation and early stopping.</p>
+            <details><summary>Tech & Notes</summary>
+              <p class="subtle">Python, NumPy, PyTorch (basic). Focus: regularization, simple LR schedules, and reproducibility.</p>
+            </details>
+          </article>
+          <article class="card" aria-label="Project: Game Jam Platformer">
+            <div class="pill">Game</div>
+            <h3>Game Jam Platformer</h3>
+            <p class="subtle">A speed‑run friendly 2D platformer with tight controls, coyote time, and juicy SFX/UI.</p>
+            <details><summary>Tech & Notes</summary>
+              <p class="subtle">Scene transitions, parallax, sprite batching, and frame budgets for low‑end devices.</p>
+            </details>
+          </article>
+          <article class="card" aria-label="Project: Student Dashboard UI">
+            <div class="pill">Web</div>
+            <h3>Student Dashboard UI</h3>
+            <p class="subtle">A futuristic dashboard mock — cards, stats, and charts shells — built with semantic HTML & CSS only.</p>
+            <details><summary>Tech & Notes</summary>
+              <p class="subtle">CSS Grid layouts, accessible components, and HUD‑styled panels.</p>
+            </details>
+          </article>
+          <article class="card" aria-label="Project: NLP Notes Helper">
+            <div class="pill">ML</div>
+            <h3>NLP Notes Helper</h3>
+            <p class="subtle">Keyword extraction and quick summaries for study material. Small, fast, and practical.</p>
+            <details><summary>Tech & Notes</summary>
+              <p class="subtle">Tokenization, TF‑IDF, cosine similarity. CLI prototype converted into a web‑ready UI shell.</p>
+            </details>
+          </article>
+          <article class="card" aria-label="Project: Shader Playground">
+            <div class="pill">Game</div>
+            <h3>Shader Playground</h3>
+            <p class="subtle">A playground to experiment with basic shader effects and post‑processing ideas.</p>
+            <details><summary>Tech & Notes</summary>
+              <p class="subtle">Scanlines, bloom feel, color grading mockups — performance‑aware techniques.</p>
+            </details>
+          </article>
+          <article class="card" aria-label="Project: Campus Finder UI">
+            <div class="pill">Web</div>
+            <h3>Campus Finder UI</h3>
+            <p class="subtle">Map‑style interface shell with cards and filters — pure HTML & CSS focusing on UX.</p>
+            <details><summary>Tech & Notes</summary>
+              <p class="subtle">Keyboard navigation, visible focus, and mobile‑first filters.</p>
+            </details>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section id="contact">
+    <div class="container panel">
+      <div class="kicker">Contact</div>
+      <h2>Let’s Collaborate</h2>
+      <p class="subtle">This form is a demo (no external submission). Use it locally or adapt as needed.</p>
+      <form class="form" action="#" method="post" onsubmit="return false" aria-label="Contact form">
+        <div class="grid cols-2">
+          <label class="field">
+            <span class="subtle">Your Name</span>
+            <input class="input" type="text" placeholder="Enter your name" required />
+          </label>
+          <label class="field">
+            <span class="subtle">Email</span>
+            <input class="input" type="email" placeholder="Enter your email" required />
+          </label>
+        </div>
+        <label class="field">
+          <span class="subtle">Message</span>
+          <textarea class="textarea" placeholder="Say hi and what you’d like to build together…" required></textarea>
+        </label>
+        <div class="cta-row">
+          <button class="btn" type="submit" aria-label="Submit disabled">Send (Demo)</button>
+          <span class="note">No external links or network requests are made.</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="grid cols-3">
+        <div>
+          <div class="kicker">Signature</div>
+          <p>© <span id="year">2025</span> Irfan. Built with only HTML & CSS. Futuristic, fast, and link‑clean.</p>
+        </div>
+        <div>
+          <div class="kicker">Navigation</div>
+          <p><a href="#about">About</a> · <a href="#skills">Skills</a> · <a href="#projects">Projects</a> · <a href="#contact">Contact</a></p>
+        </div>
+        <div>
+          <div class="kicker">Acknowledgement</div>
+          <p class="subtle">No external assets, fonts, or libraries were used. Everything is handcrafted.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- No external scripts. Tiny inline helper for hover parallax on cards (pure CSS alternative used). Keeping JS out per requirement. -->
+</body>
+</html>
